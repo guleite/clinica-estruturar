@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Estruturar | Pilates, Fisioterapia, RPG, Osteopatia e Massoterapia</title>
+<meta name="description" content="Clínica Estruturar: avaliação postural, Pilates clínico, fisioterapia, RPG, osteopatia e massoterapia num único plano de tratamento.">
+<meta name="theme-color" content="#0F2742">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M44 12C26 6 8 18 9 36c1 15 17 23 33 17-12 2-24-5-24-18 0-12 12-22 26-23z' fill='%233A6FB5'/%3E%3Cellipse cx='46' cy='22' rx='9' ry='4' transform='rotate(-28 46 22)' fill='%233A6FB5'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <a href="#top" class="brand" aria-label="Clínica Estruturar, início">
+    <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M44 12C26 6 8 18 9 36c1 15 17 23 33 17-12 2-24-5-24-18 0-12 12-22 26-23z"/>
+      <ellipse cx="46" cy="22" rx="9" ry="4" transform="rotate(-28 46 22)"/>
+    </svg>
+    <span class="brand__word"><span class="brand__a">clinica</span><span class="brand__b">estruturar</span></span>
+  </a>
+  <nav class="top__nav" aria-label="Seções">
+    <a href="#mapa">Onde dói</a>
+    <a href="#pranchas">Tratamentos</a>
+    <a href="#metodo">Método</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <button class="btn btn--small js-open-form" type="button">Agendar avaliação</button>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="drawer" hidden>
+  <a href="#mapa">Onde dói</a>
+  <a href="#pranchas">Tratamentos</a>
+  <a href="#metodo">Método</a>
+  <a href="#vida">Para quem</a>
+  <a href="#duvidas">Dúvidas</a>
+  <button class="btn js-open-form" type="button">Agendar avaliação</button>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ HERO: A COLUNA QUE SE ALINHA ============ -->
+<section class="hero">
+  <div class="hero__text">
+    <h1 class="hero__title">Corpo bem estruturado não é sorte. É projeto.</h1>
+    <p class="hero__lead">Avaliamos a sua postura, desenhamos um plano que junta Pilates, fisioterapia, RPG, osteopatia e massoterapia, e acompanhamos cada ajuste até a dor sair da rotina.</p>
+    <div class="hero__cta">
+      <button class="btn js-open-form" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        Agendar avaliação postural
+      </button>
+      <a href="#mapa" class="link">Mostrar onde dói</a>
+    </div>
+  </div>
+
+  <figure class="sheet sheet--hero" aria-label="Desenho técnico de uma coluna vertebral sendo alinhada">
+    <div class="sheet__grid" aria-hidden="true"></div>
+    <svg class="spine" id="spine" viewBox="0 0 420 640" role="img" aria-labelledby="spineTitle">
+      <title id="spineTitle">Coluna vertebral em vista frontal, com prumo de referência</title>
+      <g class="spine__ref">
+        <line x1="210" y1="18" x2="210" y2="612" class="plumb"/>
+        <circle cx="210" cy="612" r="5" class="plumb__bob"/>
+      </g>
+      <g id="vertebrae"></g>
+      <g class="spine__notes" id="spineNotes"></g>
+    </svg>
+    <div class="readout" aria-live="polite">
+      <span class="readout__label">Desvio lateral</span>
+      <span class="readout__value"><span id="angle">14</span>°</span>
+    </div>
+    <div class="toggle" role="group" aria-label="Comparar antes e depois do tratamento">
+      <button type="button" data-state="before">Antes</button>
+      <button type="button" data-state="after" class="is-on">Depois</button>
+    </div>
+    <figcaption class="stamp">
+      <span><b>Projeto</b> Você</span>
+      <span><b>Vista</b> Frontal</span>
+      <span><b>Escala</b> 1:4</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ FAIXA DE SERVIÇOS ============ -->
+<div class="tape" aria-label="Tratamentos oferecidos">
+  <div class="tape__track">
+    <span>Pilates clínico</span><i></i><span>Fisioterapia</span><i></i><span>RPG</span><i></i><span>Osteopatia</span><i></i><span>Massoterapia</span><i></i><span>Avaliação postural</span><i></i>
+    <span aria-hidden="true">Pilates clínico</span><i></i><span aria-hidden="true">Fisioterapia</span><i></i><span aria-hidden="true">RPG</span><i></i><span aria-hidden="true">Osteopatia</span><i></i><span aria-hidden="true">Massoterapia</span><i></i><span aria-hidden="true">Avaliação postural</span><i></i>
+  </div>
+</div>
+
+<!-- ============ MAPA DO CORPO ============ -->
+<section class="map" id="mapa">
+  <header class="sec-head">
+    <h2>Onde está pesando?</h2>
+    <p>Toque na região que incomoda. Mostramos o que costuma estar por trás e como a Estruturar trata.</p>
+  </header>
+
+  <div class="map__body">
+    <div class="map__chips" role="tablist" aria-label="Regiões do corpo"></div>
+
+    <div class="map__figure">
+      <svg viewBox="0 0 300 620" class="mannequin" aria-hidden="true">
+        <g class="mannequin__body">
+          <ellipse cx="150" cy="58" rx="30" ry="38"/>
+          <rect x="141" y="94" width="18" height="24" rx="8"/>
+          <path d="M104 124Q150 112 196 124L206 150Q198 220 184 252H116Q102 220 94 150Z"/>
+          <rect x="122" y="256" width="56" height="40" rx="14"/>
+          <path d="M110 300H190L196 340Q150 372 104 340Z"/>
+          <rect x="-12" y="0" width="24" height="110" rx="12" transform="translate(90 150) rotate(9)"/>
+          <rect x="-12" y="0" width="24" height="110" rx="12" transform="translate(210 150) rotate(-9)"/>
+          <rect x="-11" y="0" width="22" height="100" rx="11" transform="translate(72 280) rotate(5)"/>
+          <rect x="-11" y="0" width="22" height="100" rx="11" transform="translate(228 280) rotate(-5)"/>
+          <ellipse cx="63" cy="394" rx="10" ry="16"/>
+          <ellipse cx="237" cy="394" rx="10" ry="16"/>
+          <rect x="-15" y="0" width="30" height="112" rx="15" transform="translate(126 366) rotate(2)"/>
+          <rect x="-15" y="0" width="30" height="112" rx="15" transform="translate(174 366) rotate(-2)"/>
+          <rect x="-12" y="0" width="24" height="92" rx="12" transform="translate(122 500)"/>
+          <rect x="-12" y="0" width="24" height="92" rx="12" transform="translate(178 500)"/>
+          <ellipse cx="116" cy="604" rx="18" ry="9"/>
+          <ellipse cx="184" cy="604" rx="18" ry="9"/>
+          <circle cx="94" cy="138" r="12" class="joint"/><circle cx="206" cy="138" r="12" class="joint"/>
+          <circle cx="73" cy="270" r="10" class="joint"/><circle cx="227" cy="270" r="10" class="joint"/>
+          <circle cx="126" cy="354" r="12" class="joint"/><circle cx="174" cy="354" r="12" class="joint"/>
+          <circle cx="122" cy="488" r="12" class="joint"/><circle cx="178" cy="488" r="12" class="joint"/>
+        </g>
+        <line x1="150" y1="16" x2="150" y2="606" class="mannequin__axis"/>
+      </svg>
+      <div class="hotspots"></div>
+    </div>
+
+    <article class="map__panel" aria-live="polite">
+      <p class="map__kicker" id="mapKicker">Região selecionada</p>
+      <h3 id="mapTitle">Coluna lombar</h3>
+      <p id="mapCause"></p>
+      <h4>Como tratamos</h4>
+      <ul class="tags" id="mapTags"></ul>
+      <button class="btn js-open-form" type="button" id="mapCta">Quero tratar a lombar</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PESO DA CABEÇA ============ -->
+<section class="load" id="carga">
+  <div class="load__grid" aria-hidden="true"></div>
+  <div class="load__inner">
+    <div class="load__text">
+      <h2>Quanto pesa a sua cabeça agora?</h2>
+      <p>Em pé e alinhada, a cabeça pesa cerca de 5 kg para a coluna cervical. A cada grau que você inclina para olhar o celular, essa carga cresce. Arraste o controle e veja.</p>
+      <label class="range">
+        <span class="range__label">Inclinação do pescoço: <output id="degOut">0°</output></span>
+        <input type="range" id="deg" min="0" max="60" step="1" value="0" aria-describedby="kgOut">
+      </label>
+      <p class="load__note">Fonte: Hansraj, K. K. <i>Surgical Technology International</i>, 2014. Valores aproximados para um adulto.</p>
+    </div>
+    <div class="load__visual">
+      <svg viewBox="0 0 360 380" class="profile" aria-hidden="true">
+        <line x1="40" y1="372" x2="330" y2="372" class="profile__floor"/>
+        <g class="profile__body">
+          <path d="M166 186Q206 174 226 192Q240 262 226 372H162Q148 280 166 186Z"/>
+          <path d="M190 198Q186 240 192 284H212Q214 240 208 198Z"/>
+          <path d="M194 276L250 228Q263 227 263 240L211 291Q195 293 194 276Z"/>
+        </g>
+        <rect x="252" y="198" width="13" height="30" rx="3" class="profile__phone" id="phone" transform="rotate(-25 258 213)"/>
+        <g id="neckGroup">
+          <path d="M182 192Q180 162 186 134M208 192Q208 166 206 142" class="profile__neck"/>
+          <g id="headGroup">
+            <ellipse cx="196" cy="96" rx="38" ry="44" class="profile__head"/>
+            <ellipse cx="186" cy="100" rx="6" ry="9"/>
+            <circle cx="220" cy="90" r="3" class="profile__eye"/>
+            <path d="M232 102L240 112L231 114"/>
+          </g>
+        </g>
+        <path id="loadArrow" d="M196 0v40" class="profile__arrow"/>
+      </svg>
+      <div class="kg" id="kgOut" aria-live="polite"><span id="kg">5</span><small>kg sobre a cervical</small></div>
+    </div>
+  </div>
+  <p class="load__close">O RPG e o Pilates clínico reeducam esse padrão para que a cabeça volte a ficar sobre a coluna, e não à frente dela.</p>
+</section>
+
+<!-- ============ PRANCHAS / SERVIÇOS ============ -->
+<section class="plates" id="pranchas">
+  <header class="sec-head">
+    <h2>Cinco tratamentos, um mesmo projeto</h2>
+    <p>Cada técnica entra no seu plano quando faz sentido. Escolha uma prancha para ver como funciona.</p>
+  </header>
+
+  <div class="plates__wrap">
+    <ol class="plates__index" role="tablist" aria-label="Tratamentos">
+      <li><button role="tab" aria-selected="true" data-plate="0"><span class="n">1</span>Pilates clínico</button></li>
+      <li><button role="tab" aria-selected="false" data-plate="1"><span class="n">2</span>Fisioterapia</button></li>
+      <li><button role="tab" aria-selected="false" data-plate="2"><span class="n">3</span>RPG</button></li>
+      <li><button role="tab" aria-selected="false" data-plate="3"><span class="n">4</span>Osteopatia</button></li>
+      <li><button role="tab" aria-selected="false" data-plate="4"><span class="n">5</span>Massoterapia</button></li>
+    </ol>
+
+    <article class="plate" role="tabpanel" aria-live="polite">
+      <div class="plate__img">
+        <img id="plateImg" src="https://images.unsplash.com/photo-1651786039465-d0580bb22ab7?w=1000&q=80&auto=format&fit=crop" alt="Paciente em exercício de alongamento sobre o colchonete" width="1400" height="933">
+      </div>
+      <div class="plate__body">
+        <h3 id="plateTitle">Pilates clínico</h3>
+        <p id="plateText"></p>
+        <dl class="spec" id="plateSpec"></dl>
+        <button class="btn btn--ghost js-open-form" type="button" id="plateCta">Quero começar no Pilates</button>
+      </div>
+      <footer class="plate__stamp">
+        <span>Prancha <b id="plateNo">1</b> de 5</span>
+        <span>Clínica Estruturar</span>
+      </footer>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="method" id="metodo">
+  <div class="method__photo">
+    <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1200&q=80&auto=format&fit=crop" alt="Profissional de saúde explicando exame de imagem da coluna a um paciente" loading="lazy" width="1200" height="800">
+  </div>
+  <div class="method__text">
+    <h2>Da avaliação à alta, como numa obra bem conduzida</h2>
+    <p>Ninguém reforma uma casa sem planta. Aqui o tratamento também começa pelo levantamento.</p>
+    <ol class="steps">
+      <li>
+        <h3>Avaliação postural</h3>
+        <p>Fotos em quatro vistas, testes de mobilidade e força, conversa sobre a sua rotina e o histórico das dores.</p>
+      </li>
+      <li>
+        <h3>Plano terapêutico</h3>
+        <p>Definimos quais técnicas entram, em que ordem e com que frequência. Você sai sabendo o porquê de cada uma.</p>
+      </li>
+      <li>
+        <h3>Sessões acompanhadas</h3>
+        <p>Turmas pequenas no Pilates e atendimento individual na fisioterapia, no RPG e na osteopatia.</p>
+      </li>
+      <li>
+        <h3>Reavaliação</h3>
+        <p>A cada ciclo repetimos as medidas e comparamos com o início. O plano se ajusta ao que o seu corpo mostrou.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RÉGUA DA VIDA ============ -->
+<section class="life" id="vida">
+  <header class="sec-head">
+    <h2>Cada fase pede um ajuste diferente</h2>
+    <p>Atendemos do adolescente com postura escolar ao paciente de 70 anos que quer andar com firmeza. Escolha uma fase.</p>
+  </header>
+
+  <div class="ruler" role="tablist" aria-label="Fases da vida">
+    <div class="ruler__ticks" aria-hidden="true"></div>
+    <div class="ruler__marks"></div>
+    <div class="ruler__cursor" aria-hidden="true"></div>
+  </div>
+
+  <article class="life__card" aria-live="polite">
+    <img id="lifeImg" src="" alt="" loading="lazy" width="900" height="700">
+    <div>
+      <p class="life__age" id="lifeAge"></p>
+      <h3 id="lifeTitle"></h3>
+      <p id="lifeText"></p>
+    </div>
+  </article>
+</section>
+
+<!-- ============ FAIXA DE FOTO ============ -->
+<section class="band" aria-label="Frase da clínica">
+  <img src="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=2000&q=80&auto=format&fit=crop" alt="Mãos de terapeuta sobre as costas de um paciente durante atendimento" loading="lazy" class="band__img" width="2000" height="1333">
+  <blockquote class="band__quote">
+    <p>Estrutura é aquilo que sustenta tudo o que você faz, mesmo quando ninguém está vendo.</p>
+  </blockquote>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section class="faq" id="duvidas">
+  <header class="sec-head">
+    <h2>Dúvidas antes da primeira sessão</h2>
+  </header>
+  <div class="faq__list">
+    <details>
+      <summary>Preciso de pedido médico?</summary>
+      <p>Para Pilates, RPG, osteopatia e massoterapia, não. Para fisioterapia por convênio, alguns planos exigem o pedido. Se você tiver exames ou laudos, traga na avaliação.</p>
+    </details>
+    <details>
+      <summary>Nunca fiz Pilates. Consigo acompanhar?</summary>
+      <p>Sim. As aulas começam pelo seu nível e as turmas são pequenas, então o fisioterapeuta corrige cada movimento de perto.</p>
+    </details>
+    <details>
+      <summary>Qual a diferença entre RPG e Pilates?</summary>
+      <p>O RPG é individual e trabalha posturas mantidas para alongar cadeias musculares encurtadas. O Pilates fortalece e dá controle ao movimento. Muitos planos combinam os dois.</p>
+    </details>
+    <details>
+      <summary>Quanto tempo até sentir diferença?</summary>
+      <p>Depende da queixa. Em dores recentes, muitos pacientes sentem alívio nas primeiras semanas. Ajustes posturais levam mais tempo, e por isso reavaliamos a cada ciclo.</p>
+    </details>
+    <details>
+      <summary>Que roupa devo usar?</summary>
+      <p>Roupa confortável que permita ver a postura, como legging ou bermuda e camiseta justa. Para o Pilates, meias antiderrapantes.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CONTATO FINAL ============ -->
+<section class="final" id="contato">
+  <div class="final__grid" aria-hidden="true"></div>
+  <div class="final__inner">
+    <h2>A primeira etapa é uma avaliação. A gente começa por ela?</h2>
+    <p>Responda quatro perguntas rápidas e continue a conversa com a nossa equipe no WhatsApp.</p>
+    <button class="btn btn--light js-open-form" type="button">Começar pela avaliação</button>
+    <ul class="final__info">
+      <li><b>Instagram</b><a href="https://www.instagram.com/clinicaestruturar/" target="_blank" rel="noopener">@clinicaestruturar</a></li>
+      <li><b>Endereço</b><span>Informar endereço da clínica</span></li>
+      <li><b>Horário</b><span>Segunda a sexta, 7h às 21h. Sábado, 8h às 12h</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="brand__word"><span class="brand__a">clinica</span><span class="brand__b">estruturar</span></span>
+  <p>Pilates, fisioterapia, RPG, osteopatia e massoterapia.</p>
+  <p class="foot__small">Proposta de site. Fotos ilustrativas.</p>
+</footer>
+
+<!-- ============ BOTÃO FLUTUANTE ============ -->
+<button class="wa-float js-open-form" type="button" aria-label="Falar com a clínica no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+  <span class="wa-float__label">Falar no WhatsApp</span>
+</button>
+
+<!-- ============ FORMULÁRIO (MODAL) ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <button class="modal__x" type="button" data-close aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <form id="leadForm" novalidate>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+      <p class="modal__step" id="stepLabel">Etapa 1 de 4</p>
+
+      <fieldset class="step is-active" data-step="1">
+        <legend id="formTitle">O que você procura na Estruturar?</legend>
+        <div class="opts">
+          <label><input type="radio" name="servico" value="Pilates clínico"><span>Pilates clínico</span></label>
+          <label><input type="radio" name="servico" value="Fisioterapia"><span>Fisioterapia</span></label>
+          <label><input type="radio" name="servico" value="RPG"><span>RPG</span></label>
+          <label><input type="radio" name="servico" value="Osteopatia"><span>Osteopatia</span></label>
+          <label><input type="radio" name="servico" value="Massoterapia"><span>Massoterapia</span></label>
+          <label><input type="radio" name="servico" value="Ainda não sei, quero uma avaliação"><span>Ainda não sei, quero uma avaliação</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2">
+        <legend>O que te traz até aqui?</legend>
+        <div class="opts">
+          <label><input type="radio" name="motivo" value="Dor ou desconforto"><span>Dor ou desconforto</span></label>
+          <label><input type="radio" name="motivo" value="Recuperação de lesão ou cirurgia"><span>Recuperação de lesão ou cirurgia</span></label>
+          <label><input type="radio" name="motivo" value="Melhorar a postura"><span>Melhorar a postura</span></label>
+          <label><input type="radio" name="motivo" value="Prevenção e condicionamento"><span>Prevenção e condicionamento</span></label>
+          <label><input type="radio" name="motivo" value="Gestação ou pós-parto"><span>Gestação ou pós-parto</span></label>
+        </div>
+        <label class="field">
+          <span>Região do corpo (opcional)</span>
+          <input type="text" name="regiao" id="regiao" placeholder="Ex.: lombar, joelho direito" autocomplete="off">
+        </label>
+      </fieldset>
+
+      <fieldset class="step" data-step="3">
+        <legend>Há quanto tempo isso acontece?</legend>
+        <div class="opts opts--row">
+          <label><input type="radio" name="tempo" value="Menos de 1 mês"><span>Menos de 1 mês</span></label>
+          <label><input type="radio" name="tempo" value="De 1 a 6 meses"><span>De 1 a 6 meses</span></label>
+          <label><input type="radio" name="tempo" value="Mais de 6 meses"><span>Mais de 6 meses</span></label>
+          <label><input type="radio" name="tempo" value="Não se aplica"><span>Não se aplica</span></label>
+        </div>
+        <p class="sub-legend">Melhor período para as sessões</p>
+        <div class="opts opts--row">
+          <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+          <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4">
+        <legend>Para quem a equipe vai responder?</legend>
+        <label class="field">
+          <span>Seu nome</span>
+          <input type="text" name="nome" id="nome" autocomplete="given-name" required>
+        </label>
+        <label class="field">
+          <span>Seu WhatsApp com DDD</span>
+          <input type="tel" name="fone" id="fone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+        </label>
+      </fieldset>
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <div class="modal__nav">
+        <button type="button" class="btn btn--ghost" id="prevBtn">Voltar</button>
+        <button type="button" class="btn" id="nextBtn">Continuar</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <svg class="done__check" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="34"/>
+        <path d="M25 41l10 10 21-22"/>
+      </svg>
+      <h3 id="doneTitle">Pronto, recebemos suas respostas</h3>
+      <p>Abrimos o WhatsApp com tudo preenchido. É só enviar a mensagem para a equipe da Estruturar.</p>
+      <div class="done__actions">
+        <a class="btn" id="waAgain" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+        <button class="btn btn--ghost" type="button" id="restart">Refazer o formulário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
