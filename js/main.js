@@ -182,67 +182,84 @@
   };
 
   /* ======================================================
-     MAPA DO CORPO
+     ONDE DÓI — fatias da cabeça aos pés
      ====================================================== */
   const AREAS = [
-    { id: 'cabeca', name: 'Cabeça e mandíbula', short: 'a cabeça e a mandíbula', x: 50, y: 9.4,
-      cause: 'Dor de cabeça tensional e travamento da mandíbula costumam vir de tensão acumulada no pescoço, nos ombros e na articulação temporomandibular, muitas vezes ligada ao estresse e a apertar os dentes.',
+    { name: 'Cabeça e mandíbula', short: 'a cabeça e a mandíbula', img: '1588776814546-1ffcf47267a5', alt: 'Profissional analisando radiografia da mandíbula',
+      cause: 'Dor de cabeça tensional e travamento da mandíbula costumam vir de tensão acumulada no pescoço e na articulação temporomandibular, muitas vezes ligada ao estresse e a apertar os dentes.',
       tags: ['Osteopatia', 'Massoterapia', 'RPG'] },
-    { id: 'pescoco', name: 'Pescoço', short: 'o pescoço', x: 50, y: 17.4,
-      cause: 'Horas olhando para baixo, para o celular ou para o notebook, levam a cabeça para a frente da coluna. A musculatura cervical passa o dia segurando um peso maior do que deveria.',
+    { name: 'Pescoço', short: 'o pescoço', img: '1519824145371-296894a0daa9', alt: 'Mãos de terapeuta massageando o pescoço e o trapézio',
+      cause: 'Horas olhando para baixo, para o celular ou o notebook, levam a cabeça para a frente da coluna. A musculatura cervical passa o dia segurando um peso maior do que deveria.',
       tags: ['RPG', 'Fisioterapia', 'Pilates clínico'] },
-    { id: 'ombros', name: 'Ombros', short: 'os ombros', x: 31.3, y: 22.3,
+    { name: 'Ombros', short: 'os ombros', img: '1645005512968-0c1fe99f0093', alt: 'Fisioterapeuta avaliando o movimento do ombro de um paciente',
       cause: 'Ombros projetados para a frente, tendinites e bursites aparecem quando a escápula perde estabilidade. Movimentos repetitivos e treino sem orientação agravam o quadro.',
       tags: ['Fisioterapia', 'Pilates clínico', 'Osteopatia'] },
-    { id: 'toracica', name: 'Meio das costas', short: 'o meio das costas', x: 50, y: 29,
-      cause: 'A região entre as escápulas sofre com a postura curvada de quem trabalha sentado. A respiração fica curta, a coluna torácica perde mobilidade e a dor se instala no fim do dia.',
+    { name: 'Meio das costas', short: 'o meio das costas', img: '1616012480717-fd9867059ca0', alt: 'Radiografia do tórax mostrando a coluna torácica',
+      cause: 'A região entre as escápulas sofre com a postura curvada de quem trabalha sentado. A respiração fica curta, a coluna torácica perde mobilidade e a dor aparece no fim do dia.',
       tags: ['RPG', 'Pilates clínico', 'Massoterapia'] },
-    { id: 'lombar', name: 'Coluna lombar', short: 'a lombar', x: 50, y: 44.5,
-      cause: 'É a queixa mais comum na clínica. Fraqueza do abdômen profundo, encurtamento da cadeia posterior e longos períodos sentado sobrecarregam os discos e as articulações da lombar.',
+    { name: 'Lombar', short: 'a lombar', img: '1544161515-4ab6ce6db874', alt: 'Terapeuta aplicando óleo na região lombar de uma paciente',
+      cause: 'É a queixa mais comum na clínica. Fraqueza do abdômen profundo, encurtamento da cadeia posterior e longos períodos sentado sobrecarregam os discos e as articulações.',
       tags: ['Pilates clínico', 'RPG', 'Osteopatia', 'Fisioterapia'] },
-    { id: 'quadril', name: 'Quadril', short: 'o quadril', x: 58, y: 57.1,
+    { name: 'Quadril', short: 'o quadril', img: '1540205895360-4ad4cffb3aa8', alt: 'Fisioterapeuta orientando um alongamento de quadril',
       cause: 'Dor no quadril e no glúteo pode vir da própria articulação, do nervo ciático ou da pelve desalinhada. Avaliar a marcha e a força do glúteo médio ajuda a separar uma causa da outra.',
       tags: ['Osteopatia', 'Fisioterapia', 'Pilates clínico'] },
-    { id: 'joelhos', name: 'Joelhos', short: 'os joelhos', x: 40.7, y: 78.7,
-      cause: 'Condromalácia, lesões de menisco e ligamentos e a dor de quem corre sem preparo. Na maioria dos casos, o joelho paga a conta de um quadril fraco ou de um pé que desaba.',
+    { name: 'Joelhos', short: 'os joelhos', img: '1596357395217-80de13130e92', alt: 'Pessoa fazendo agachamento com barra na academia',
+      cause: 'Condromalácia, lesões de menisco e a dor de quem treina ou corre sem preparo. Na maioria dos casos, o joelho paga a conta de um quadril fraco ou de um pé que desaba.',
       tags: ['Fisioterapia', 'Pilates clínico'] },
-    { id: 'pes', name: 'Tornozelos e pés', short: 'os tornozelos e os pés', x: 61.3, y: 97.4,
+    { name: 'Tornozelos e pés', short: 'os tornozelos e os pés', img: '1611072172377-0cabc3addb30', alt: 'Terapeuta tratando o pé de um paciente',
       cause: 'Entorses mal reabilitadas, fascite plantar e pisada instável mudam o apoio do corpo inteiro. O tratamento começa pela base para que o resto da estrutura não compense.',
       tags: ['Fisioterapia', 'Massoterapia'] }
   ];
-  const chipsWrap = $('.map__chips');
-  const spotsWrap = $('.hotspots');
-  const panel = $('.map__panel');
-  let currentArea = AREAS[4];
+  const track = $('.zones__track');
   AREAS.forEach((a, i) => {
-    const chip = document.createElement('button');
-    chip.type = 'button'; chip.className = 'chip'; chip.setAttribute('role', 'tab');
-    chip.textContent = a.name; chip.dataset.i = i;
-    chipsWrap.appendChild(chip);
-    const spot = document.createElement('button');
-    spot.type = 'button'; spot.className = 'spot'; spot.dataset.i = i;
-    spot.style.left = a.x + '%'; spot.style.top = a.y + '%';
-    spot.setAttribute('aria-label', a.name);
-    spotsWrap.appendChild(spot);
-    [chip, spot].forEach(el => el.addEventListener('click', () => selectArea(i)));
+    const z = document.createElement('div');
+    z.className = 'zone';
+    z.innerHTML = `
+      <img class="zone__img" src="${IMG(a.img, 1100)}" alt="${a.alt}" loading="lazy">
+      <button class="zone__tab" type="button" role="tab" id="zt${i}" aria-controls="zp${i}" aria-selected="false"><span>${a.name}</span></button>
+      <div class="zone__panel" id="zp${i}" role="tabpanel" aria-labelledby="zt${i}">
+        <div class="zone__body">
+          <h3>${a.name}</h3>
+          <p>${a.cause}</p>
+          <ul class="tags">${a.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+          <button class="btn btn--light" type="button">Quero tratar ${a.short}</button>
+        </div>
+      </div>`;
+    $('.zone__tab', z).addEventListener('click', () => openZone(i, true));
+    $('.zone__body .btn', z).addEventListener('click', () => openForm({ regiao: a.name, motivo: 'Dor ou desconforto' }));
+    track.appendChild(z);
   });
-  const selectArea = (i, silent) => {
-    currentArea = AREAS[i];
-    $$('.chip').forEach(c => c.setAttribute('aria-selected', c.dataset.i == i));
-    $$('.spot').forEach(s => s.classList.toggle('is-on', s.dataset.i == i));
-    $('#mapTitle').textContent = currentArea.name;
-    $('#mapCause').textContent = currentArea.cause;
-    $('#mapTags').innerHTML = currentArea.tags.map(t => `<li>${t}</li>`).join('');
-    $('#mapCta').textContent = 'Quero tratar ' + currentArea.short;
-    if (!silent) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+  const zones = $$('.zone', track);
+  const openZone = (i, focus) => {
+    zones.forEach((z, k) => {
+      const on = k === i;
+      z.classList.toggle('is-open', on);
+      $('.zone__tab', z).setAttribute('aria-selected', on);
+      $('.zone__tab', z).tabIndex = on ? -1 : 0;
+      $('.zone__panel', z).hidden = false;
+      $('.zone__panel', z).setAttribute('aria-hidden', !on);
+      $$('.zone__body .btn', z).forEach(b => (b.tabIndex = on ? 0 : -1));
+    });
+    if (focus && matchMedia('(max-width:760px)').matches) {
+      setTimeout(() => {
+        const r = zones[i].getBoundingClientRect();
+        if (r.top < 70 || r.top > innerHeight * .5) scrollTo({ top: scrollY + r.top - 90, behavior: reduce ? 'auto' : 'smooth' });
+      }, 420);
+    }
   };
-  selectArea(4, true);
-  $('#mapCta').addEventListener('click', () => openForm({ regiao: currentArea.name, motivo: 'Dor ou desconforto' }), true);
+  openZone(4);
+  track.addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    const cur = zones.findIndex(z => z.classList.contains('is-open'));
+    const n = (cur + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + zones.length) % zones.length;
+    e.preventDefault(); openZone(n); $('.zone__body .btn', zones[n]).focus({ preventScroll: true });
+  });
 
   /* ======================================================
-     PESO DA CABEÇA
+     PESO DA CABEÇA — transferidor
      ====================================================== */
   const KG = [[0, 5], [15, 12.2], [30, 18.1], [45, 22.2], [60, 27.2]];
+  const EQ = [[8, 'um saco de arroz de 5 kg'], [23, 'uma criança de 2 anos no colo'], [38, 'uma criança de 4 anos'], [53, 'um garrafão de água de 20 litros'], [61, 'uma criança de 8 anos']];
   const kgAt = (d) => {
     for (let k = 1; k < KG.length; k++) {
       if (d <= KG[k][0]) {
@@ -252,45 +269,134 @@
     }
     return 27.2;
   };
-  const deg = $('#deg'), degOut = $('#degOut'), kgEl = $('#kg');
-  const neck = $('#neckGroup'), arrow = $('#loadArrow'), phone = $('#phone');
-  const PIV = { x: 194, y: 190 }, HEAD = { x: 196, y: 96 };
-  const updateLoad = () => {
-    const d = +deg.value;
-    const kg = kgAt(d);
-    degOut.textContent = d + '°';
-    kgEl.textContent = kg.toFixed(kg < 10 ? 1 : 0).replace('.', ',');
-    deg.style.setProperty('--p', (d / 60 * 100) + '%');
-    const rot = d * 0.9;
-    neck.style.transform = `rotate(${rot}deg)`;
-    const r = rot * Math.PI / 180;
-    const dx = HEAD.x - PIV.x, dy = HEAD.y - PIV.y;
-    const hx = PIV.x + dx * Math.cos(r) - dy * Math.sin(r);
-    const hy = PIV.y + dx * Math.sin(r) + dy * Math.cos(r);
-    const len = 26 + kg * 2.2;
-    const tipY = hy - 52;
-    arrow.setAttribute('d', `M${hx} ${tipY - len} V${tipY} M${hx - 8} ${tipY - 10} L${hx} ${tipY} L${hx + 8} ${tipY - 10}`);
-    arrow.style.strokeWidth = (2 + kg / 6).toFixed(1);
-    phone.style.opacity = (0.25 + d / 60 * 0.75).toFixed(2);
+  const dialWrap = $('.dial'), dialSvg = $('#dial');
+  const P = { x: 200, y: 430 }, R = 320, MAXK = 30;
+  const pt = (deg, r = R) => {
+    const a = deg * Math.PI / 180;
+    return { x: P.x + r * Math.sin(a), y: P.y - r * Math.cos(a) };
   };
-  deg.addEventListener('input', updateLoad);
-  updateLoad();
-  // demonstração automática uma vez, quando a seção aparece
-  let demoed = false;
-  new IntersectionObserver((ent, obs) => {
-    if (ent[0].isIntersecting && !demoed && !reduce) {
-      demoed = true; obs.disconnect();
-      let v = 0;
-      const step = () => {
-        if (deg.dataset.touched) return;
-        v += 1; deg.value = Math.min(v, 45); updateLoad();
-        if (v < 45) setTimeout(step, 28);
-      };
-      setTimeout(step, 400);
+  const arcPath = (d0, d1, r = R) => {
+    const a = pt(d0, r), b = pt(d1, r);
+    return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}A${r} ${r} 0 0 1 ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  };
+  // régua do transferidor
+  const ticksG = $('#dialTicks');
+  for (let d = 0; d <= 60; d += 5) {
+    const major = d % 15 === 0;
+    const a = pt(d, R - (major ? 22 : 11)), b = pt(d, R);
+    ticksG.appendChild(svgEl('line', { class: 'dial__tick' + (major ? ' dial__tick--major' : ''), x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+    if (major) {
+      const c = pt(d, R + 30);
+      const t = svgEl('text', { class: 'dial__num', x: c.x, y: c.y + 5, 'text-anchor': 'middle' });
+      t.textContent = d + '°'; ticksG.appendChild(t);
     }
-  }, { threshold: 0.45 }).observe($('.load'));
-  deg.addEventListener('pointerdown', () => (deg.dataset.touched = 1));
-  deg.addEventListener('keydown', () => (deg.dataset.touched = 1));
+  }
+  $('#dialTrack').setAttribute('d', arcPath(0, 60));
+  $('#dialHit').setAttribute('d', arcPath(0, 60));
+  const top0 = pt(0, R + 6);
+  const plumb = $('#dialPlumb');
+  plumb.setAttribute('x1', P.x); plumb.setAttribute('y1', P.y); plumb.setAttribute('x2', top0.x); plumb.setAttribute('y2', top0.y);
+  // marcas do medidor
+  const gm = $('#gaugeMarks');
+  KG.forEach(([d, k]) => {
+    const s = document.createElement('span');
+    s.style.left = (k / MAXK * 100) + '%'; s.textContent = d + '°';
+    gm.appendChild(s);
+  });
+
+  const deg = $('#deg'), kgEl = $('#kg'), eqEl = $('#eq');
+  const head = $('#dialHead'), knob = $('#dialKnob'), axis = $('#dialAxis'), phone = $('#dialPhone');
+  // pescoço flexível: liga a base fixa (tronco) ao crânio que gira
+  const NB = { b: { x: 156, y: 434 }, f: { x: 240, y: 434 } };      // base do pescoço
+  const NT = { b: { x: 154, y: 318 }, f: { x: 242, y: 360 } };      // topo (nuca e queixo)
+  const rotP = (p, d) => {
+    const a = d * Math.PI / 180, dx = p.x - P.x, dy = p.y - P.y;
+    return { x: P.x + dx * Math.cos(a) - dy * Math.sin(a), y: P.y + dx * Math.sin(a) + dy * Math.cos(a) };
+  };
+  const f1 = (p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+  const drawNeck = (d) => {
+    const tb = rotP(NT.b, d), tf = rotP(NT.f, d);
+    const cb = { x: NB.b.x + (tb.x - NB.b.x) * 0.15, y: NB.b.y - 52 }, cf = { x: NB.f.x + (tf.x - NB.f.x) * 0.2, y: NB.f.y - 36 };
+    $('#neckBack').setAttribute('d', `M${f1(NB.b)}Q${f1(cb)} ${f1(tb)}`);
+    $('#neckFront').setAttribute('d', `M${f1(NB.f)}Q${f1(cf)} ${f1(tf)}`);
+    $('#neckFill').setAttribute('d', `M${f1(NB.b)}Q${f1(cb)} ${f1(tb)}L${f1(rotP({ x: 200, y: 330 }, d))}L${f1(tf)}Q${f1(cf)} ${f1(NB.f)}Z`);
+  };
+  let degNow = 0, eqNow = '';
+  knob.setAttribute('tabindex', '0');
+  knob.setAttribute('role', 'slider');
+  knob.setAttribute('aria-label', 'Inclinação do pescoço');
+  knob.setAttribute('aria-valuemin', '0');
+  knob.setAttribute('aria-valuemax', '60');
+  const setDeg = (d) => {
+    d = Math.max(0, Math.min(60, d));
+    degNow = d;
+    const kg = kgAt(d);
+    head.setAttribute('transform', `rotate(${d.toFixed(2)} ${P.x} ${P.y})`);
+    const k = pt(d), ax = pt(d, R - 2);
+    knob.setAttribute('transform', `translate(${k.x.toFixed(1)} ${k.y.toFixed(1)})`);
+    axis.setAttribute('x1', P.x); axis.setAttribute('y1', P.y); axis.setAttribute('x2', ax.x); axis.setAttribute('y2', ax.y);
+    drawNeck(d);
+    $('#degTxt').textContent = Math.round(d) + '°';
+    $('#dialArc').setAttribute('d', d > 0.2 ? arcPath(0, d) : '');
+    const w0 = pt(0), w1 = pt(d);
+    $('#dialWedge').setAttribute('d', d > 0.2 ? `M${P.x} ${P.y}L${w0.x} ${w0.y}A${R} ${R} 0 0 1 ${w1.x.toFixed(1)} ${w1.y.toFixed(1)}Z` : '');
+    phone.style.opacity = (0.25 + d / 60 * 0.75).toFixed(2);
+    kgEl.textContent = kg.toFixed(kg < 10 ? 1 : 0).replace('.', ',');
+    $('#gaugeFill').style.width = (kg / MAXK * 100) + '%';
+    const eq = EQ.find(([lim]) => d < lim)[1];
+    if (eq !== eqNow) {
+      eqNow = eq; eqEl.textContent = eq;
+      eqEl.classList.remove('swap'); void eqEl.offsetWidth; eqEl.classList.add('swap');
+    }
+    deg.value = Math.round(d);
+    knob.setAttribute('aria-valuenow', Math.round(d));
+    knob.setAttribute('aria-valuetext', `${Math.round(d)} graus, ${kgEl.textContent} quilos`);
+    $$('.presets button').forEach(b => b.classList.toggle('is-on', +b.dataset.deg === Math.round(d)));
+  };
+  let tween;
+  const animateTo = (to, dur = 900) => {
+    cancelAnimationFrame(tween);
+    if (reduce) return setDeg(to);
+    const from = degNow, t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      setDeg(from + (to - from) * e);
+      if (p < 1) tween = requestAnimationFrame(step);
+    };
+    tween = requestAnimationFrame(step);
+  };
+  const degFromEvent = (e) => {
+    const m = dialSvg.getScreenCTM().inverse();
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+    return Math.atan2(p.x - P.x, P.y - p.y) * 180 / Math.PI;
+  };
+  let dialDrag = false, touched = false;
+  const startDrag = (e) => {
+    touched = true; dialDrag = true; cancelAnimationFrame(tween);
+    dialWrap.classList.add('is-drag');
+    e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId);
+    setDeg(degFromEvent(e));
+    e.preventDefault();
+  };
+  [knob, $('#dialHit')].forEach(el => el.addEventListener('pointerdown', startDrag));
+  dialSvg.addEventListener('pointermove', (e) => { if (dialDrag) setDeg(degFromEvent(e)); });
+  addEventListener('pointerup', () => { dialDrag = false; dialWrap.classList.remove('is-drag'); });
+  knob.addEventListener('keydown', (e) => {
+    const map = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+    if (e.key in map) { e.preventDefault(); touched = true; setDeg(Math.round(degNow) + map[e.key]); }
+    if (e.key === 'Home') { e.preventDefault(); setDeg(0); }
+    if (e.key === 'End') { e.preventDefault(); setDeg(60); }
+  });
+  deg.addEventListener('input', () => { touched = true; setDeg(+deg.value); });
+  $$('.presets button').forEach(b => b.addEventListener('click', () => { touched = true; animateTo(+b.dataset.deg); }));
+  setDeg(0);
+  // demonstração automática, uma vez, quando o transferidor aparece
+  new IntersectionObserver((ent, obs) => {
+    if (ent[0].isIntersecting) {
+      obs.disconnect();
+      setTimeout(() => { if (!touched) animateTo(45, 2200); }, 600);
+    }
+  }, { threshold: 0.5 }).observe(dialWrap);
 
   /* ======================================================
      PRANCHAS (serviços)
@@ -433,6 +539,40 @@
   onScrollUI(); onScrollFx();
 
   /* ======================================================
+     ANIMAÇÕES AO ROLAR
+     ====================================================== */
+  const RV = [
+    ['.hero__title', 'rv-mask', false, 0.1], ['.hero__lead, .hero__cta', 'rv', true, 0.35], ['.sheet--hero', 'rv', false, 0.2],
+    ['.sec-head h2, .method__text h2, .meter h2, .final h2', 'rv-mask'],
+    ['.sec-head p, .method__text > p, .meter__lead, .final__inner > p', 'rv', false, 0.12], ['.final .btn', 'rv', false, 0.22],
+    ['.zones__rail', 'rv-line'], ['.zone', 'rv', true],
+    ['.dial', 'rv', false, 0.1], ['.meter__kg, .gauge, .meter__eq, .presets, .load__note', 'rv', true, 0.15], ['.load__close', 'rv'],
+    ['.plates__index li', 'rv', true], ['.plate', 'rv', false, 0.1],
+    ['.method__photo', 'rv-img'], ['.steps li', 'rv'],
+    ['.ruler', 'rv'], ['.life__card', 'rv', false, 0.1],
+    ['.band__quote', 'rv'],
+    ['.faq details', 'rv', true], ['.final__info li', 'rv', true, 0.2], ['.foot', 'rv']
+  ];
+  if (document.documentElement.classList.contains('js')) {
+    // elementos com máscara ficam 100% recortados: observamos o pai deles
+    const watch = new Map();
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      (watch.get(e.target) || []).forEach(el => el.classList.add('is-in'));
+      io.unobserve(e.target); watch.delete(e.target);
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    RV.forEach(([sel, cls, stagger, base = 0]) => $$(sel).forEach((el, i) => {
+      el.classList.add(cls);
+      el.style.setProperty('--d', (base + (stagger ? Math.min(i, 8) * 0.08 : 0)).toFixed(2) + 's');
+      let target = cls === 'rv-mask' ? el.parentElement : el;
+      while (getComputedStyle(target).display === 'contents') target = target.parentElement;
+      if (!watch.has(target)) { watch.set(target, []); io.observe(target); }
+      watch.get(target).push(el);
+    }));
+  }
+
+
+  /* ======================================================
      FORMULÁRIO → WHATSAPP
      ====================================================== */
   const modal = $('#modal'), form = $('#leadForm'), done = $('#done');
@@ -550,7 +690,7 @@
   };
   $$('.js-open-form').forEach(b => b.addEventListener('click', (e) => {
     if (e.defaultPrevented) return;
-    if (b.id === 'mapCta' || b.id === 'plateCta') return; // tratados acima com pré-preenchimento
+    if (b.id === 'plateCta') return; // tratado acima com pré-preenchimento
     openForm();
   }));
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeForm));
